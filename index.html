@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body data-page="index">
   <a href="#main" class="skip-link">Skip to content</a>
@@ -61,6 +61,40 @@
         </div>
         <div class="hero__visual" aria-hidden="true">
           <!-- Gear SVG inserted by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ME ===== -->
+    <section class="about-me section" id="about">
+      <div class="container">
+        <div class="about-me__header reveal">
+          <h2 class="about-me__title">About Me</h2>
+          <div class="about-me__underline" aria-hidden="true"></div>
+        </div>
+        <div class="about-me__grid reveal">
+          <div class="about-me__photo-wrap">
+            <img
+              class="about-me__photo"
+              id="about-photo"
+              src="assets/images/profile-photo.jpg"
+              alt="Tanbir Hasan portrait"
+              width="256"
+              height="256"
+              loading="eager"
+            >
+          </div>
+          <div class="about-me__content">
+            <p class="about-me__bio" id="about-bio">
+              I am a Mechanical Design and Simulation Engineer specializing in 3D CAD modeling with SOLIDWORKS and computational analysis (CFD &amp; FEA) with ANSYS. I combine rigorous engineering fundamentals with advanced simulation to design, validate, and optimize mechanical systems.
+            </p>
+            <div class="about-me__pills" id="about-pills">
+              <span class="about-me__pill"><span class="about-me__pill-icon" aria-hidden="true">◇</span>3D Modeling</span>
+              <span class="about-me__pill"><span class="about-me__pill-icon" aria-hidden="true">◇</span>Assembly Design</span>
+              <span class="about-me__pill"><span class="about-me__pill-icon" aria-hidden="true">◇</span>Technical Drawing</span>
+              <span class="about-me__pill"><span class="about-me__pill-icon" aria-hidden="true">◇</span>CFD &amp; FEA</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -186,6 +220,6 @@
   </footer>
 
   <script src="js/app.js"></script>
-  <script src="js/home.js?v=5"></script>
+  <script src="js/home.js?v=6"></script>
 </body>
 </html>
