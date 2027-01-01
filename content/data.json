@@ -300,6 +300,32 @@
       "videos": [],
       "models": [],
       "reports": []
+    },
+    {
+      "id": "des-mydf8fpxwtsi",
+      "title": "Electric Kettle",
+      "slug": "electric-kettle",
+      "summary": "3D CAD assembly of a stainless-steel electric kettle modeled in SolidWorks, featuring a contoured handle, hinged lid (shown in closed and open states), spout, base ring, and indicator detail.",
+      "software": "SOLIDWORKS",
+      "year": 2027,
+      "tags": [
+        "solidworks",
+        "3d-modeling",
+        "cad",
+        "product-design",
+        "electric-kettle",
+        "surface-modeling"
+      ],
+      "featured": true,
+      "thumbnail": "assets/images/1798834067759_iqkdbq_Screenshot_2027-01-02_015627.png",
+      "sections": [],
+      "keyNumbers": [],
+      "images": [],
+      "videos": [],
+      "models": [
+        "assets/models/1798834284398_xd8a9r_Assem1.SLDASM"
+      ],
+      "reports": []
     }
   ],
   "simulations": [
@@ -618,6 +644,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2026-10-15T18:15:57.262Z"
+    "lastUpdated": "2027-01-01T20:11:30.264Z"
   }
 }
