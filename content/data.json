@@ -140,6 +140,30 @@
   ],
   "designs": [
     {
+      "id": "des-mydf8fpxwtsi",
+      "title": "Electric Kettle",
+      "slug": "electric-kettle",
+      "summary": "3D CAD assembly of a stainless-steel electric kettle modeled in SolidWorks, featuring a contoured handle, hinged lid (shown in closed and open states), spout, base ring, and indicator detail.",
+      "software": "SOLIDWORKS",
+      "year": 2027,
+      "tags": [
+        "solidworks",
+        "3d-modeling",
+        "cad",
+        "product-design",
+        "electric-kettle",
+        "surface-modeling"
+      ],
+      "featured": true,
+      "thumbnail": "assets/images/1798834067759_iqkdbq_Screenshot_2027-01-02_015627.png",
+      "sections": [],
+      "keyNumbers": [],
+      "images": [],
+      "videos": [],
+      "models": [],
+      "reports": []
+    },
+    {
       "id": "des-003",
       "title": "Woven textured storage basket",
       "slug": "woven-textured-storage-basket",
@@ -164,30 +188,6 @@
         "assets/images/1792087827485_frwewt_photo1.JPG",
         "assets/images/1792088151428_zj2960_basket.png"
       ],
-      "videos": [],
-      "models": [],
-      "reports": []
-    },
-    {
-      "id": "des-mydf8fpxwtsi",
-      "title": "Electric Kettle",
-      "slug": "electric-kettle",
-      "summary": "3D CAD assembly of a stainless-steel electric kettle modeled in SolidWorks, featuring a contoured handle, hinged lid (shown in closed and open states), spout, base ring, and indicator detail.",
-      "software": "SOLIDWORKS",
-      "year": 2027,
-      "tags": [
-        "solidworks",
-        "3d-modeling",
-        "cad",
-        "product-design",
-        "electric-kettle",
-        "surface-modeling"
-      ],
-      "featured": true,
-      "thumbnail": "assets/images/1798834067759_iqkdbq_Screenshot_2027-01-02_015627.png",
-      "sections": [],
-      "keyNumbers": [],
-      "images": [],
       "videos": [],
       "models": [],
       "reports": []
@@ -668,6 +668,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T12:59:13.797Z"
+    "lastUpdated": "2027-01-02T13:10:13.887Z"
   }
 }
