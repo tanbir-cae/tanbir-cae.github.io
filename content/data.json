@@ -339,6 +339,35 @@
       "videos": [],
       "models": [],
       "reports": []
+    },
+    {
+      "id": "des-myegiydzr4kn",
+      "title": "Mechanical Bench Vise",
+      "slug": "mechanical-bench-vise",
+      "summary": "Parametric 3D CAD assembly of a mechanical bench vise modeled in SolidWorks, featuring a slotted base with mounting channels, fixed and sliding jaw profiles, a threaded lead screw, and a bossed guide support.",
+      "software": "SOLIDWORKS",
+      "year": 2026,
+      "tags": [
+        "SOLIDWORKS",
+        "Mechanical CAD",
+        "3D Assembly",
+        "Bench Vise",
+        "Lead Screw",
+        "Fixtures & Workholding",
+        "CSWP"
+      ],
+      "featured": true,
+      "thumbnail": "assets/images/1798896586707_oiy1p8_Screenshot_2027-01-02_192803.png",
+      "sections": [],
+      "keyNumbers": [],
+      "images": [
+        "assets/images/1798896597566_osnho6_Screenshot_2027-01-02_192524.png"
+      ],
+      "videos": [],
+      "models": [
+        "assets/models/1798896612163_vx62o0_vice.3MF"
+      ],
+      "reports": []
     }
   ],
   "simulations": [
@@ -683,6 +712,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T13:19:16.640Z"
+    "lastUpdated": "2027-01-02T13:30:17.816Z"
   }
 }
