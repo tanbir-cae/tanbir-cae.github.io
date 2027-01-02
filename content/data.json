@@ -390,7 +390,13 @@
       "thumbnail": "assets/images/1798894627570_2a0gqo_1762518696773.jpg",
       "sections": [],
       "keyNumbers": [],
-      "images": [],
+      "images": [
+        "assets/images/1798897019783_4buara_1762518697137.jpg",
+        "assets/images/1798897022623_lie641_1762518697362.jpg",
+        "assets/images/1798897025508_atnfh0_1762518696517.jpg",
+        "assets/images/1798897027804_dlaa3i_1762518697037.jpg",
+        "assets/images/1798897031302_j0zsxq_1762518698139.jpg"
+      ],
       "videos": [],
       "models": [],
       "reports": []
@@ -710,6 +716,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T13:32:52.015Z"
+    "lastUpdated": "2027-01-02T13:37:23.781Z"
   }
 }
