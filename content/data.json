@@ -328,6 +328,32 @@
   ],
   "simulations": [
     {
+      "id": "sim-myefcidxxhf9",
+      "title": "Conjugate Heat Transfer Analysis of a Pin-Fin Water-Cooled Heat Sink",
+      "slug": "conjugate-heat-transfer-analysis-of-a-pin-fin-water-cooled-heat-sink",
+      "summary": "Steady-state conjugate heat transfer and fluid flow analysis of a pin-fin cold plate with a bottom heat source. Results capture coolant channeling across the pin array, peak temperatures up to 93.98 °C, and velocity magnitudes up to 0.56 m/s.",
+      "software": "ANSYS",
+      "type": "",
+      "year": 2026,
+      "tags": [
+        "Ansys",
+        "CFD",
+        "Conjugate Heat Transfer",
+        "Water-Cooled Heat Sink",
+        "Pin-Fin",
+        "Thermal Management",
+        "Electronics Cooling"
+      ],
+      "featured": true,
+      "thumbnail": "assets/images/1798894627570_2a0gqo_1762518696773.jpg",
+      "sections": [],
+      "keyNumbers": [],
+      "images": [],
+      "videos": [],
+      "models": [],
+      "reports": []
+    },
+    {
       "id": "sim-001",
       "title": "Pressure Vessel Stress Analysis",
       "slug": "pressure-vessel-stress-analysis",
@@ -514,32 +540,6 @@
       "videos": [],
       "models": [],
       "reports": []
-    },
-    {
-      "id": "sim-myefcidxxhf9",
-      "title": "Conjugate Heat Transfer Analysis of a Pin-Fin Water-Cooled Heat Sink",
-      "slug": "conjugate-heat-transfer-analysis-of-a-pin-fin-water-cooled-heat-sink",
-      "summary": "Steady-state conjugate heat transfer and fluid flow analysis of a pin-fin cold plate with a bottom heat source. Results capture coolant channeling across the pin array, peak temperatures up to 93.98 °C, and velocity magnitudes up to 0.56 m/s.",
-      "software": "ANSYS",
-      "type": "",
-      "year": 2026,
-      "tags": [
-        "Ansys",
-        "CFD",
-        "Conjugate Heat Transfer",
-        "Water-Cooled Heat Sink",
-        "Pin-Fin",
-        "Thermal Management",
-        "Electronics Cooling"
-      ],
-      "featured": true,
-      "thumbnail": "assets/images/1798894627570_2a0gqo_1762518696773.jpg",
-      "sections": [],
-      "keyNumbers": [],
-      "images": [],
-      "videos": [],
-      "models": [],
-      "reports": []
     }
   ],
   "badges": [
@@ -668,6 +668,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T12:58:51.853Z"
+    "lastUpdated": "2027-01-02T12:59:13.797Z"
   }
 }
