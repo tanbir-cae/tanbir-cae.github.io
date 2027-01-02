@@ -793,7 +793,7 @@
       "issuer": "Ansys",
       "date": "Nov 03, 2025",
       "credentialId": "",
-      "image": "assets/images/1798904794496_pgm9d7_Ansys_Course_Completion_-_Intro_to_Ansys_Fluent.pdf",
+      "image": "assets/images/1798905446039_cdfcca_Screenshot_2027-01-02_215711.png",
       "verifyUrl": "",
       "tags": [
         "Ansys",
@@ -879,6 +879,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T15:56:41.867Z"
+    "lastUpdated": "2027-01-02T15:57:31.521Z"
   }
 }
