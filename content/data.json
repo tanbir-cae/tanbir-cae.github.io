@@ -247,7 +247,7 @@
         "Gears",
         "Machine Design"
       ],
-      "featured": true,
+      "featured": false,
       "thumbnail": "assets/images/placeholder-gear-thumb.jpg",
       "sections": [
         {
@@ -780,6 +780,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T14:04:03.170Z"
+    "lastUpdated": "2027-01-02T14:04:13.815Z"
   }
 }
