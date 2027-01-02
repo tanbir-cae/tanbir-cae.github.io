@@ -708,6 +708,15 @@
       "date": "Nov 13, 2025",
       "image": "assets/images/1798904509769_22ha1v_Code_Generated_Image_2_.png",
       "verifyUrl": "https://innovation.ansys.com/badges/badge/bWVzaC1nZW5lcmF0aW9uLXVzaW5nLWFuc3lzLWZsdWVudC13YXRlcnRpZ2h0LXdvcmtmbG93LTE1Mjg="
+    },
+    {
+      "id": "bad-myelb7fbk8f4",
+      "name": "Heat Exchangers (Ansys)",
+      "fullName": "Ansys Course Completion – How Heat Exchangers Work",
+      "issuer": "Ansys",
+      "date": "Jan 02, 2027",
+      "image": "assets/images/1798904580893_cbg8sm_Code_Generated_Image_3_.png",
+      "verifyUrl": "https://innovation.ansys.com/badges/badge/bWVzaC1nZW5lcmF0aW9uLXVzaW5nLWFuc3lzLWZsdWVudC13YXRlcnRpZ2h0LXdvcmtmbG93LTE1Mjg="
     }
   ],
   "certificates": [
@@ -807,6 +816,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T15:42:07.601Z"
+    "lastUpdated": "2027-01-02T15:43:14.743Z"
   }
 }
