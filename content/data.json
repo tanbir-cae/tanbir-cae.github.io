@@ -786,6 +786,21 @@
         "3D Design",
         "CFD"
       ]
+    },
+    {
+      "id": "cer-myelg4uuuha8",
+      "title": "Intro to Ansys Fluent",
+      "issuer": "Ansys",
+      "date": "Nov 03, 2025",
+      "credentialId": "",
+      "image": "assets/images/1798904794496_pgm9d7_Ansys_Course_Completion_-_Intro_to_Ansys_Fluent.pdf",
+      "verifyUrl": "",
+      "tags": [
+        "Ansys",
+        "Fluent",
+        "Fluids",
+        "CFD"
+      ]
     }
   ],
   "experience": [
@@ -832,6 +847,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T15:45:57.596Z"
+    "lastUpdated": "2027-01-02T15:46:45.012Z"
   }
 }
