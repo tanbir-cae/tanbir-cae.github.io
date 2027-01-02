@@ -166,11 +166,9 @@
       "sections": [],
       "keyNumbers": [],
       "images": [
-        "assets/images/1798895772197_t9ismh_1762518697137.jpg",
-        "assets/images/1798895774419_ctnnka_1762518697362.jpg",
-        "assets/images/1798895776622_ug8jkx_1762518696517.jpg",
-        "assets/images/1798895778612_97n2nx_1762518697037.jpg",
-        "assets/images/1798895780726_ia8wmj_1762518698139.jpg"
+        "assets/images/1798896748652_escr5x_kattle_Front.png",
+        "assets/images/1798896757938_97g31v_Kattle_Iso_back.png",
+        "assets/images/1798896761177_tl2rwd_Kattle_iso.png"
       ],
       "videos": [],
       "models": [
@@ -712,6 +710,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T13:30:17.816Z"
+    "lastUpdated": "2027-01-02T13:32:52.015Z"
   }
 }
