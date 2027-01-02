@@ -770,6 +770,22 @@
       "tags": [
         "PINNs"
       ]
+    },
+    {
+      "id": "cer-myeldmoh06hk",
+      "title": "Conjugate Heat Transfer Using Ansys Discovery Software",
+      "issuer": "Ansys",
+      "date": "Nov 01, 2025",
+      "credentialId": "",
+      "image": "assets/images/1798904742893_pys9b8_Ansys_Course_Completion_-_Conjugate_Heat_Transfer_Using_Ansys_Discovery_Software_1_.pdf",
+      "verifyUrl": "",
+      "tags": [
+        "Ansys",
+        "Discovery",
+        "Conjugate Heat Transfer",
+        "3D Design",
+        "CFD"
+      ]
     }
   ],
   "experience": [
@@ -816,6 +832,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T15:43:14.743Z"
+    "lastUpdated": "2027-01-02T15:45:57.596Z"
   }
 }
