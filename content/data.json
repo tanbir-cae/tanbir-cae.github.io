@@ -588,6 +588,40 @@
       "videos": [],
       "models": [],
       "reports": []
+    },
+    {
+      "id": "sim-myehbpmmxvyb",
+      "title": "CFD Flow Simulation of a Wire-on-Tube Refrigerator Condenser",
+      "slug": "cfd-flow-simulation-of-a-wire-on-tube-refrigerator-condenser",
+      "summary": "Internal refrigerant gas flow simulation of a serpentine wire-on-tube refrigerator condenser modeled in SolidWorks and analyzed in SolidWorks Flow Simulation, capturing path curvature, bend losses, and multi-bank fin spacing.\n\nSOFTWARE: SOLIDWORKS Flow Simulation",
+      "software": "SOLIDWORKS Simulation",
+      "type": "Thermal",
+      "year": 2023,
+      "tags": [
+        "SOLIDWORKS Flow Simulation",
+        "CFD",
+        "Refrigerator Condenser",
+        "Wire-on-Tube",
+        "Refrigerant Flow",
+        "HVAC&R",
+        "Thermal Systems"
+      ],
+      "featured": true,
+      "thumbnail": "assets/images/1798897875947_2ruu5o_Screenshot_2027-01-02_194316.png",
+      "sections": [],
+      "keyNumbers": [],
+      "images": [
+        "assets/images/1798897862082_o2aely_Screenshot_2026-10-05_235236.png",
+        "assets/images/1798897864523_rlae3k_Screenshot_2026-10-05_235601.png",
+        "assets/images/1798897866935_r1l46n_Screenshot_2026-10-06_000130.png"
+      ],
+      "videos": [
+        "assets/videos/1798897856343_nmkp2c_Refrigerator_1_.mp4"
+      ],
+      "models": [
+        "assets/models/1798897850380_0tuu32_Refrigator_condensor.PLY"
+      ],
+      "reports": []
     }
   ],
   "badges": [
@@ -716,6 +750,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T13:37:23.781Z"
+    "lastUpdated": "2027-01-02T13:52:30.185Z"
   }
 }
