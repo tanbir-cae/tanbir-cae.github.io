@@ -801,6 +801,23 @@
         "Fluids",
         "CFD"
       ]
+    },
+    {
+      "id": "cer-myelh54oaxwg",
+      "title": "Mesh Generation using Ansys Fluent Watertight Workflow",
+      "issuer": "Ansys",
+      "date": "Nov 13, 2025",
+      "credentialId": "",
+      "image": "",
+      "verifyUrl": "",
+      "tags": [
+        "Ansys",
+        "Fluent",
+        "Meshing",
+        "Watertight Workflow",
+        "Fluids",
+        "CFD"
+      ]
     }
   ],
   "experience": [
@@ -847,6 +864,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T15:46:45.012Z"
+    "lastUpdated": "2027-01-02T15:47:32.235Z"
   }
 }
