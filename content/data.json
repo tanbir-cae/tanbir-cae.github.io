@@ -808,7 +808,7 @@
       "issuer": "Ansys",
       "date": "Nov 13, 2025",
       "credentialId": "",
-      "image": "",
+      "image": "assets/images/1798905486485_wdabm6_Screenshot_2027-01-02_215755.png",
       "verifyUrl": "",
       "tags": [
         "Ansys",
@@ -879,6 +879,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T15:57:31.521Z"
+    "lastUpdated": "2027-01-02T15:58:11.813Z"
   }
 }
