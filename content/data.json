@@ -690,6 +690,15 @@
       "date": "Nov 01, 2025",
       "image": "assets/images/1798904205116_ajs077_Code_Generated_Image.png",
       "verifyUrl": "https://innovation.ansys.com/badges/badge/Y29uanVnYXRlLWhlYXQtdHJhbnNmZXItdXNpbmctYW5zeXMtZGlzY292ZXJ5LXNvZnR3YXJlLTM1"
+    },
+    {
+      "id": "bad-myel7uhsossf",
+      "name": "Intro to Ansys Fluent",
+      "fullName": "Ansys Course Completion – Intro to Ansys Fluent",
+      "issuer": "Ansys",
+      "date": "Nov 03, 2025",
+      "image": "assets/images/1798904430596_ok2unu_Code_Generated_Image_1_.png",
+      "verifyUrl": "https://innovation.ansys.com/badges/badge/aW50cm8tdG8tYW5zeXMtZmx1ZW50LTgzMg=="
     }
   ],
   "certificates": [
@@ -789,6 +798,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T15:39:28.380Z"
+    "lastUpdated": "2027-01-02T15:40:56.308Z"
   }
 }
