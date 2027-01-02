@@ -156,7 +156,10 @@
     });
   }
 
-  /* Upload a file to assets/ */
+  /* Serialize GitHub Content API PUTs to avoid 409 branch HEAD conflicts */
+  var _uploadQueue = Promise.resolve();
+
+  /* Upload a file to assets/ (queued sequentially with retry on 409) */
   function uploadFile(file, folder) {
     return new Promise(function (resolve, reject) {
       if (file.size > 90 * 1024 * 1024) {
@@ -184,20 +187,38 @@
       processFile.then(function (processedFile) {
         return readFileAsBase64(processedFile);
       }).then(function (base64) {
-        return ghFetch('/repos/' + state.username + '/' + state.repo + '/contents/' + path, {
-          method: 'PUT',
-          body: {
-            message: 'Upload ' + fileName + ' via admin',
-            content: base64,
-            branch: state.branch
-          }
+        function attemptPut(retriesLeft, delayMs) {
+          return ghFetch('/repos/' + state.username + '/' + state.repo + '/contents/' + path, {
+            method: 'PUT',
+            body: {
+              message: 'Upload ' + fileName + ' via admin',
+              content: base64,
+              branch: state.branch
+            }
+          }).then(function (res) {
+            if (!res.ok) throw new Error('Upload failed: ' + res.status);
+            return res.json();
+          }).then(function () {
+            return path;
+          }).catch(function (err) {
+            var isConflict = err && /Conflict/i.test(err.message);
+            if (isConflict && retriesLeft > 0) {
+              return new Promise(function (r) { setTimeout(r, delayMs); }).then(function () {
+                return attemptPut(retriesLeft - 1, delayMs * 2);
+              });
+            }
+            throw err;
+          });
+        }
+
+        // Chain onto the shared queue so only one commit hits the branch at a time
+        var queued = _uploadQueue.then(function () {
+          return attemptPut(3, 500);
         });
-      }).then(function (res) {
-        if (!res.ok) throw new Error('Upload failed: ' + res.status);
-        return res.json();
-      }).then(function () {
-        resolve(path);
-      }).catch(reject);
+        // Keep the queue alive even if this upload fails
+        _uploadQueue = queued.catch(function () {});
+        return queued;
+      }).then(resolve).catch(reject);
     });
   }
 
@@ -420,6 +441,8 @@
     var p = d.profile || {};
     var l = d.links || {};
     var m = d.meta || {};
+    var highlights = Array.isArray(p.aboutHighlights) ? p.aboutHighlights : [];
+    var photoSrc = p.photo ? P.asset(p.photo) : '';
 
     target.innerHTML =
       '<h2>Profile & Links</h2>' +
@@ -427,9 +450,38 @@
       '<div class="admin-field"><label>Role / Title</label><input type="text" id="pf-role" value="' + esc(p.role || '') + '"></div>' +
       '<div class="admin-field"><label>Tagline</label><input type="text" id="pf-tagline" value="' + esc(p.tagline || '') + '"></div>' +
       '<div class="admin-field"><label>Hero Subtitle</label><input type="text" id="pf-heroSubtitle" value="' + esc(p.heroSubtitle || '') + '"></div>' +
-      '<div class="admin-field"><label>Bio</label><textarea id="pf-bio">' + esc(p.bio || '') + '</textarea></div>' +
       '<div class="admin-field"><label>Location</label><input type="text" id="pf-location" value="' + esc(p.location || '') + '"></div>' +
       '<div class="admin-field"><label>Email</label><input type="email" id="pf-email" value="' + esc(p.email || '') + '"></div>' +
+      '<hr style="border:none;border-top:1px solid var(--border);margin:1.5rem 0;">' +
+      '<h3 style="font-size:1rem;margin-bottom:1rem;">About Me Section</h3>' +
+      '<div class="admin-field">' +
+        '<label>Profile Photo</label>' +
+        '<div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-bottom:0.75rem;">' +
+          '<div style="width:92px;height:92px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#6D95F0,#9BB5F7);flex-shrink:0;box-shadow:0 6px 16px rgba(37,99,235,0.14);">' +
+            '<img id="pf-photo-preview" src="' + esc(photoSrc) + '" alt="Profile preview" style="width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 15%;background:var(--surface);display:' + (photoSrc ? 'block' : 'none') + ';">' +
+            '<div id="pf-photo-placeholder" style="width:100%;height:100%;border-radius:50%;background:var(--surface-alt);display:' + (photoSrc ? 'none' : 'flex') + ';align-items:center;justify-content:center;font-size:0.7rem;color:var(--muted);">No photo</div>' +
+          '</div>' +
+          '<div style="flex:1;min-width:220px;">' +
+            '<div class="file-upload" id="pf-photo-dropzone">' +
+              '<p class="file-upload__text"><strong>Click or drag</strong> to upload a portrait image</p>' +
+              '<input type="file" id="pf-photo-file" accept="image/*" style="display:none;">' +
+            '</div>' +
+            '<div id="pf-photo-progress" style="display:none;margin-top:0.5rem;"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:0.5rem;align-items:center;">' +
+          '<input type="text" id="pf-photo" value="' + esc(p.photo || '') + '" placeholder="assets/images/profile-photo.jpg" style="flex:1;">' +
+          '<button type="button" class="btn btn--sm" id="pf-photo-clear" style="color:var(--danger);">Remove</button>' +
+        '</div>' +
+        '<p class="admin-field__help">Upload a new photo or enter an image path/URL. Click <strong>Save Profile</strong> after uploading to publish.</p>' +
+      '</div>' +
+      '<div class="admin-field"><label>Bio</label><textarea id="pf-bio">' + esc(p.bio || '') + '</textarea><p class="admin-field__help">Displayed in the About Me section on the home page.</p></div>' +
+      '<div class="admin-field">' +
+        '<label>About Me Highlights (Pills)</label>' +
+        '<input type="text" id="pf-highlights" value="' + esc(highlights.join(', ')) + '" placeholder="3D Modeling, Assembly Design, Technical Drawing, CFD &amp; FEA">' +
+        '<p class="admin-field__help">Comma-separated badges shown below your bio.</p>' +
+        '<div id="pf-highlights-preview" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.65rem;"></div>' +
+      '</div>' +
       '<hr style="border:none;border-top:1px solid var(--border);margin:1.5rem 0;">' +
       '<h3 style="font-size:1rem;margin-bottom:1rem;">Links</h3>' +
       '<div class="admin-field"><label>LinkedIn URL</label><input type="url" id="pf-linkedin" value="' + esc(l.linkedin || '') + '"></div>' +
@@ -442,12 +494,99 @@
       '<div class="admin-field"><label>Site Description</label><textarea id="pf-siteDesc">' + esc(m.siteDescription || '') + '</textarea></div>' +
       '<button class="btn btn--primary" id="save-profile-btn">Save Profile →</button>';
 
+    // Profile photo preview sync
+    var photoInput = document.getElementById('pf-photo');
+    var photoPreview = document.getElementById('pf-photo-preview');
+    var photoPlaceholder = document.getElementById('pf-photo-placeholder');
+    var photoDropzone = document.getElementById('pf-photo-dropzone');
+    var photoFileInput = document.getElementById('pf-photo-file');
+    var photoProgress = document.getElementById('pf-photo-progress');
+
+    function updatePhotoPreview(path) {
+      var resolved = path ? P.asset(path) : '';
+      if (resolved) {
+        photoPreview.src = resolved;
+        photoPreview.style.display = 'block';
+        photoPlaceholder.style.display = 'none';
+      } else {
+        photoPreview.src = '';
+        photoPreview.style.display = 'none';
+        photoPlaceholder.style.display = 'flex';
+      }
+    }
+
+    photoPreview.addEventListener('error', function () {
+      photoPreview.style.display = 'none';
+      photoPlaceholder.style.display = 'flex';
+    });
+
+    photoInput.addEventListener('input', function () {
+      updatePhotoPreview(photoInput.value.trim());
+    });
+
+    document.getElementById('pf-photo-clear').addEventListener('click', function () {
+      photoInput.value = '';
+      updatePhotoPreview('');
+    });
+
+    function handleProfilePhotoUpload(files) {
+      if (!files || !files.length) return;
+      var file = files[0];
+      if (!file.type || !file.type.startsWith('image/')) {
+        showStatus('Please select an image file.', 'error');
+        return;
+      }
+      photoProgress.style.display = 'block';
+      photoProgress.innerHTML = '<div class="upload-progress"><div class="upload-progress__bar"><div class="upload-progress__fill" style="width:45%"></div></div><p class="upload-progress__text">Uploading photo...</p></div>';
+      uploadFile(file, 'images').then(function (uploadedPath) {
+        photoInput.value = uploadedPath;
+        updatePhotoPreview(uploadedPath);
+        photoProgress.innerHTML = '<p class="upload-progress__text" style="color:var(--success);">Uploaded! Click Save Profile to publish.</p>';
+        showStatus('Profile photo uploaded. Click Save Profile to publish.', 'success');
+      }).catch(function (err) {
+        photoProgress.innerHTML = '<p class="upload-progress__text" style="color:var(--danger);">Error: ' + esc(err.message) + '</p>';
+      });
+    }
+
+    photoDropzone.addEventListener('click', function () { photoFileInput.click(); });
+    photoDropzone.addEventListener('dragover', function (e) { e.preventDefault(); photoDropzone.classList.add('dragover'); });
+    photoDropzone.addEventListener('dragleave', function () { photoDropzone.classList.remove('dragover'); });
+    photoDropzone.addEventListener('drop', function (e) {
+      e.preventDefault();
+      photoDropzone.classList.remove('dragover');
+      handleProfilePhotoUpload(e.dataTransfer.files);
+    });
+    photoFileInput.addEventListener('change', function () {
+      handleProfilePhotoUpload(photoFileInput.files);
+      photoFileInput.value = '';
+    });
+
+    // Live highlights pill preview
+    var highlightsInput = document.getElementById('pf-highlights');
+    var highlightsPreview = document.getElementById('pf-highlights-preview');
+    function parseHighlights(raw) {
+      return raw.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    }
+    function renderHighlightsPreview() {
+      var list = parseHighlights(highlightsInput.value);
+      highlightsPreview.innerHTML = list.map(function (item) {
+        return '<span class="about-me__pill" style="padding:0.35rem 0.85rem;font-size:0.8rem;">' +
+          '<span class="about-me__pill-icon" aria-hidden="true">&#9671;</span>' +
+          esc(item) +
+        '</span>';
+      }).join('');
+    }
+    highlightsInput.addEventListener('input', renderHighlightsPreview);
+    renderHighlightsPreview();
+
     document.getElementById('save-profile-btn').addEventListener('click', function () {
       state.data.profile.name = document.getElementById('pf-name').value.trim();
       state.data.profile.role = document.getElementById('pf-role').value.trim();
       state.data.profile.tagline = document.getElementById('pf-tagline').value.trim();
       state.data.profile.heroSubtitle = document.getElementById('pf-heroSubtitle').value.trim();
+      state.data.profile.photo = photoInput.value.trim();
       state.data.profile.bio = document.getElementById('pf-bio').value.trim();
+      state.data.profile.aboutHighlights = parseHighlights(highlightsInput.value);
       state.data.profile.location = document.getElementById('pf-location').value.trim();
       state.data.profile.email = document.getElementById('pf-email').value.trim();
       state.data.links.linkedin = document.getElementById('pf-linkedin').value.trim();
@@ -474,7 +613,7 @@
     { key: 'keyNumbers', label: 'Key Numbers', type: 'keynumbers' },
     { key: 'images', label: 'Gallery Images', type: 'files', folder: 'images' },
     { key: 'videos', label: 'Videos (MP4)', type: 'files', folder: 'videos' },
-    { key: 'models', label: '3D Models (.glb)', type: 'files', folder: 'models' },
+    { key: 'models', label: '3D Models (.3mf, .stl, .ply, .glb)', type: 'files', folder: 'models', help: 'Export from SolidWorks as .3mf (recommended — keeps colors & smaller size) or .stl for interactive 3D preview. .ply, .glb, and .gltf also preview. Other CAD files (.step, .sldasm, .sldprt) show as downloads.' },
     { key: 'reports', label: 'Reports / Downloads', type: 'files', folder: 'reports' }
   ];
 
@@ -492,7 +631,7 @@
     { key: 'keyNumbers', label: 'Key Numbers', type: 'keynumbers' },
     { key: 'images', label: 'Gallery Images', type: 'files', folder: 'images' },
     { key: 'videos', label: 'Videos (MP4)', type: 'files', folder: 'videos' },
-    { key: 'models', label: '3D Models (.glb)', type: 'files', folder: 'models' },
+    { key: 'models', label: '3D Models (.3mf, .stl, .ply, .glb)', type: 'files', folder: 'models', help: 'Export from SolidWorks as .3mf (recommended — keeps colors & smaller size) or .stl for interactive 3D preview. .ply, .glb, and .gltf also preview. Other CAD files (.step, .sldasm, .sldprt) show as downloads.' },
     { key: 'reports', label: 'Reports / Downloads', type: 'files', folder: 'reports' }
   ];
 
@@ -971,37 +1110,43 @@
         dropZone.parentElement.appendChild(progress);
 
         var completed = 0;
-        var promises = arr.map(function (file) {
-          return uploadFile(file, folder).then(function (path) {
-            completed++;
-            var pct = Math.round(completed / arr.length * 100);
-            progress.querySelector('.upload-progress__fill').style.width = pct + '%';
-            progress.querySelector('.upload-progress__text').textContent = completed + '/' + arr.length + ' uploaded';
-            return path;
+        var uploadedPaths = [];
+        var fillEl = progress.querySelector('.upload-progress__fill');
+        var textEl = progress.querySelector('.upload-progress__text');
+
+        // Upload sequentially so GitHub branch HEAD never collides (409 Conflict)
+        var chain = Promise.resolve();
+        arr.forEach(function (file, idx) {
+          chain = chain.then(function () {
+            textEl.textContent = 'Uploading ' + (idx + 1) + '/' + arr.length + ': ' + file.name + '...';
+            return uploadFile(file, folder).then(function (path) {
+              completed++;
+              uploadedPaths.push(path);
+              var pct = Math.round(completed / arr.length * 100);
+              fillEl.style.width = pct + '%';
+              textEl.textContent = completed + '/' + arr.length + ' uploaded';
+            });
           });
         });
 
-        Promise.all(promises).then(function (paths) {
+        chain.then(function () {
           if (isMulti) {
-            item[field] = (item[field] || []).concat(paths);
-          } else {
-            item[field] = paths[0];
+            item[field] = (item[field] || []).concat(uploadedPaths);
+          } else if (uploadedPaths.length) {
+            item[field] = uploadedPaths[0];
           }
           setTimeout(function () { progress.remove(); }, 1500);
           showStatus('File(s) uploaded successfully.', 'success');
-          // Re-render the modal fields to show uploaded files
-          var modalFields = document.getElementById('modal-fields');
-          if (modalFields) {
-            var fieldDefs = state.currentSection === 'designs' ? designFields :
-                           state.currentSection === 'simulations' ? simulationFields :
-                           state.currentSection === 'badges' ? badgeFields :
-                           state.currentSection === 'certificates' ? certificateFields : [];
-            // Just update the uploaded files display
+          updateUploadedDisplay(container, item, field, isMulti);
+        }).catch(function (err) {
+          // Keep any files that already finished uploading before the error
+          if (uploadedPaths.length > 0) {
+            if (isMulti) item[field] = (item[field] || []).concat(uploadedPaths);
+            else item[field] = uploadedPaths[0];
             updateUploadedDisplay(container, item, field, isMulti);
           }
-        }).catch(function (err) {
-          progress.querySelector('.upload-progress__text').textContent = 'Error: ' + err.message;
-          progress.querySelector('.upload-progress__fill').style.background = 'var(--danger)';
+          textEl.textContent = 'Error: ' + err.message;
+          fillEl.style.background = 'var(--danger)';
         });
       }
     });

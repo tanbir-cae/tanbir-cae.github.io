@@ -1445,6 +1445,34 @@
         heroSub.textContent = data.profile.heroSubtitle || data.profile.tagline || '';
       }
 
+      // About Me section
+      if (data.profile) {
+        var aboutPhoto = document.getElementById('about-photo');
+        var aboutBio = document.getElementById('about-bio');
+        var aboutPills = document.getElementById('about-pills');
+
+        if (aboutPhoto && typeof data.profile.photo === 'string') {
+          if (data.profile.photo) {
+            aboutPhoto.src = P2.asset(data.profile.photo);
+            aboutPhoto.alt = (data.profile.name || 'Profile') + ' portrait';
+            if (aboutPhoto.parentElement) aboutPhoto.parentElement.style.display = '';
+          } else if (aboutPhoto.parentElement) {
+            aboutPhoto.parentElement.style.display = 'none';
+          }
+        }
+        if (aboutBio && typeof data.profile.bio === 'string') {
+          aboutBio.textContent = data.profile.bio;
+        }
+        if (aboutPills && Array.isArray(data.profile.aboutHighlights)) {
+          aboutPills.innerHTML = data.profile.aboutHighlights.map(function (label) {
+            return '<span class="about-me__pill">' +
+              '<span class="about-me__pill-icon" aria-hidden="true">&#9671;</span>' +
+              P2.escHtml(label) +
+            '</span>';
+          }).join('');
+        }
+      }
+
       // Hero background animation (three-scene: gear, drone CFD, FEA)
       var gearContainer = document.querySelector('.gear-container');
       if (gearContainer) {

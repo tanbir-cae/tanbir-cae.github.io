@@ -16,6 +16,13 @@
         "heading": "My Approach",
         "text": "Every design starts with understanding the physics. I believe simulation should inform design decisions early — not just verify them at the end. This iterative approach reduces prototyping cycles and produces more robust, optimized solutions."
       }
+    ],
+    "photo": "assets/images/profile-photo.jpg",
+    "aboutHighlights": [
+      "3D Modeling",
+      "Assembly Design",
+      "Technical Drawing",
+      "CFD & FEA"
     ]
   },
   "links": {

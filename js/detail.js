@@ -121,20 +121,44 @@
         });
       }
 
-      // 3D Models (model-viewer)
+      // 3D Models (supports .stl, .3mf, .ply via Three.js AND .glb/.gltf via model-viewer)
+      var cadModelsToMount = [];
+      var needsModelViewer = false;
       if (item.models && item.models.length > 0) {
         html += '<h2>3D Model</h2>';
-        item.models.forEach(function (model) {
+        item.models.forEach(function (model, idx) {
           var src = P.asset(model);
-          html += '<div class="model-viewer-wrap">';
-          html += '<model-viewer src="' + src + '" alt="' + esc(item.title) + ' 3D model" ';
-          html += 'auto-rotate camera-controls touch-action="pan-y" ';
-          html += 'shadow-intensity="1" exposure="0.8" ';
-          html += 'style="width:100%;height:100%;"></model-viewer>';
-          html += '</div>';
+          var cleanUrl = String(model).split('?')[0].split('#')[0];
+          var ext = cleanUrl.indexOf('.') !== -1 ? cleanUrl.split('.').pop().toLowerCase() : '';
+          var filename = cleanUrl.split('/').pop();
+
+          if (ext === 'glb' || ext === 'gltf') {
+            needsModelViewer = true;
+            html += '<div class="model-viewer-wrap">';
+            html += '<model-viewer src="' + src + '" alt="' + esc(item.title) + ' 3D model" ';
+            html += 'auto-rotate camera-controls touch-action="pan-y" ';
+            html += 'shadow-intensity="1" exposure="0.8" ';
+            html += 'style="width:100%;height:100%;"></model-viewer>';
+            html += '</div>';
+          } else if (ext === 'stl' || ext === '3mf' || ext === 'ply') {
+            var viewerId = 'cad-viewer-' + idx;
+            cadModelsToMount.push({ id: viewerId, src: src, ext: ext });
+            html += '<div class="model-viewer-wrap" id="' + viewerId + '"></div>';
+          } else {
+            html += '<div class="cad-download-card">';
+            html += '<div class="cad-download-card__info">';
+            html += '<span class="cad-viewer__badge">' + esc((ext || 'CAD').toUpperCase()) + '</span>';
+            html += '<div>';
+            html += '<div class="cad-download-card__name">' + esc(filename) + '</div>';
+            html += '<div class="cad-download-card__hint">Downloadable CAD file — export as .3mf or .stl from SolidWorks for interactive 3D preview.</div>';
+            html += '</div>';
+            html += '</div>';
+            html += '<a href="' + src + '" download="' + esc(filename) + '" class="btn btn--primary btn--sm">Download</a>';
+            html += '</div>';
+          }
         });
-        // Load model-viewer if not already present
-        if (!document.querySelector('script[src*="model-viewer"]')) {
+        // Load model-viewer only if a .glb/.gltf model is present
+        if (needsModelViewer && !document.querySelector('script[src*="model-viewer"]')) {
           var script = document.createElement('script');
           script.type = 'module';
           script.src = 'https://unpkg.com/@google/model-viewer@2.1.1/dist/model-viewer.min.js';
@@ -157,6 +181,27 @@
       }
 
       mainEl.innerHTML = html;
+
+      // Mount Three.js CAD viewers for .stl / .3mf / .ply models
+      if (cadModelsToMount.length > 0) {
+        import('./model-viewer-cad.js?v=1').then(function (mod) {
+          cadModelsToMount.forEach(function (entry) {
+            var el = document.getElementById(entry.id);
+            if (el) mod.mountCadViewer(el, entry.src, entry.ext, item.title);
+          });
+        }).catch(function (err) {
+          console.error('Failed to load CAD viewer module:', err);
+          cadModelsToMount.forEach(function (entry) {
+            var el = document.getElementById(entry.id);
+            if (el) {
+              el.innerHTML = '<div class="cad-viewer__status" style="display:flex;">' +
+                '<span style="color:var(--danger);font-weight:600;">Could not initialize 3D viewer.</span>' +
+                '<a href="' + entry.src + '" download class="btn btn--sm" style="margin-top:0.5rem;">Download ' + esc(entry.ext.toUpperCase()) + '</a>' +
+                '</div>';
+            }
+          });
+        });
+      }
 
       // Gallery lightbox
       mainEl.querySelectorAll('.gallery-grid__item').forEach(function (el) {

@@ -460,6 +460,113 @@ h1, h2, h3, h4, h5, h6 { line-height: 1.15; font-weight: 700; }
   }
 }
 
+/* ---------- About Me Section ---------- */
+.about-me {
+  background: var(--bg);
+  border-top: 1px solid var(--border-light);
+}
+.about-me__header {
+  margin-bottom: clamp(2rem, 4vw, 2.75rem);
+}
+.about-me__title {
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.about-me__underline {
+  width: 48px;
+  height: 4px;
+  border-radius: 999px;
+  margin-top: 0.75rem;
+  background: linear-gradient(90deg, var(--accent), #60A5FA);
+}
+.about-me__grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5.5vw, 5rem);
+}
+.about-me__photo-wrap {
+  width: clamp(210px, 22vw, 260px);
+  height: clamp(210px, 22vw, 260px);
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563EB 0%, #6D95F0 50%, #9BB5F7 100%);
+  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.14), 0 6px 16px rgba(15, 23, 42, 0.06);
+  flex-shrink: 0;
+}
+.about-me__photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%;
+  background: var(--surface);
+  display: block;
+}
+.about-me__content {
+  max-width: 680px;
+}
+.about-me__bio {
+  font-size: clamp(0.975rem, 1.3vw, 1.075rem);
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+}
+.about-me__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+.about-me__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid rgba(37, 99, 235, 0.1);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.about-me__pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-medium);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.14), 0 4px 10px rgba(15, 23, 42, 0.05);
+}
+.about-me__pill-icon {
+  color: var(--accent);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .about-me__header {
+    text-align: center;
+  }
+  .about-me__underline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .about-me__grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 1.75rem;
+  }
+  .about-me__photo-wrap {
+    width: clamp(180px, 50vw, 220px);
+    height: clamp(180px, 50vw, 220px);
+  }
+  .about-me__pills {
+    justify-content: center;
+  }
+}
+
 /* ---------- Expertise Animations Container ---------- */
 .expertise {
   background: var(--surface-alt);
@@ -833,6 +940,113 @@ h1, h2, h3, h4, h5, h6 { line-height: 1.15; font-weight: 700; }
 .model-viewer-wrap model-viewer {
   width: 100%;
   height: 100%;
+}
+.cad-viewer {
+  position: relative;
+  background: radial-gradient(circle at 50% 35%, #F8FAFC 0%, #E2E8F0 100%);
+}
+.cad-viewer__canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.cad-viewer__canvas:active {
+  cursor: grabbing;
+}
+.cad-viewer__status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background: rgba(248, 250, 252, 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 1rem;
+  z-index: 2;
+}
+.cad-viewer__toolbar {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+  z-index: 3;
+}
+.cad-viewer__badge {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  pointer-events: auto;
+}
+.cad-viewer__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  pointer-events: auto;
+}
+.cad-viewer__btn {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  backdrop-filter: blur(8px);
+  transition: all 0.15s ease;
+}
+.cad-viewer__btn:hover,
+.cad-viewer__btn.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+.cad-download-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+}
+.cad-download-card__info {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-width: 0;
+}
+.cad-download-card__name {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-all;
+}
+.cad-download-card__hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
 }
 
 @media (max-width: 768px) {
