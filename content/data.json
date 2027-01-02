@@ -147,6 +147,36 @@
   ],
   "designs": [
     {
+      "id": "des-myehouwowhmq",
+      "title": "Fin-and-Tube Copper Heat Exchanger",
+      "slug": "fin-and-tube-copper-heat-exchanger",
+      "summary": "Parametric 3D CAD assembly of a multi-pass copper fin-and-tube heat exchanger modeled in SolidWorks, featuring dense plate/sheet fins, end mounting brackets, and twin side-port return headers for compact thermal transfer.",
+      "software": "SOLIDWORKS",
+      "year": 2026,
+      "tags": [
+        "SOLIDWORKS",
+        "Mechanical CAD",
+        "Heat Exchanger",
+        "Fin-and-Tube",
+        "Copper Tubing",
+        "Thermal Management",
+        "HVAC&R"
+      ],
+      "featured": true,
+      "thumbnail": "assets/images/1798898534455_uq44cc_Screenshot_2027-01-02_195924.png",
+      "sections": [],
+      "keyNumbers": [],
+      "images": [
+        "assets/images/1798898543141_yr90lk_Screenshot_2027-01-02_195830.png",
+        "assets/images/1798898546089_ndytct_Screenshot_2027-01-02_195940.png"
+      ],
+      "videos": [],
+      "models": [
+        "assets/models/1798898556774_ml4uoi_Heat_Exchanger_S.3MF"
+      ],
+      "reports": []
+    },
+    {
       "id": "des-mydf8fpxwtsi",
       "title": "Electric Kettle",
       "slug": "electric-kettle",
@@ -364,36 +394,6 @@
       "videos": [],
       "models": [
         "assets/models/1798896612163_vx62o0_vice.3MF"
-      ],
-      "reports": []
-    },
-    {
-      "id": "des-myehouwowhmq",
-      "title": "Fin-and-Tube Copper Heat Exchanger",
-      "slug": "fin-and-tube-copper-heat-exchanger",
-      "summary": "Parametric 3D CAD assembly of a multi-pass copper fin-and-tube heat exchanger modeled in SolidWorks, featuring dense plate/sheet fins, end mounting brackets, and twin side-port return headers for compact thermal transfer.",
-      "software": "SOLIDWORKS",
-      "year": 2026,
-      "tags": [
-        "SOLIDWORKS",
-        "Mechanical CAD",
-        "Heat Exchanger",
-        "Fin-and-Tube",
-        "Copper Tubing",
-        "Thermal Management",
-        "HVAC&R"
-      ],
-      "featured": true,
-      "thumbnail": "assets/images/1798898534455_uq44cc_Screenshot_2027-01-02_195924.png",
-      "sections": [],
-      "keyNumbers": [],
-      "images": [
-        "assets/images/1798898543141_yr90lk_Screenshot_2027-01-02_195830.png",
-        "assets/images/1798898546089_ndytct_Screenshot_2027-01-02_195940.png"
-      ],
-      "videos": [],
-      "models": [
-        "assets/models/1798898556774_ml4uoi_Heat_Exchanger_S.3MF"
       ],
       "reports": []
     }
@@ -780,6 +780,6 @@
     "siteDescription": "Portfolio of Tanbir Hasan: 3D CAD designs in SOLIDWORKS and CFD/FEA simulations in ANSYS.",
     "ogImage": "assets/images/og-image.jpg",
     "version": "1.0.0",
-    "lastUpdated": "2027-01-02T14:02:43.392Z"
+    "lastUpdated": "2027-01-02T14:04:03.170Z"
   }
 }
